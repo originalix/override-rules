@@ -3,8 +3,8 @@
     "source": "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat",
     "category": "CATEGORY-AI-!CN",
     "pinned_source": "ruleset/AIPinned.list",
-    "entries": 244,
-    "rules_sha256": "5c51da7f9199f93005905b2ac8495fc6c4a66b7570239a18fcd116e5f7e61f5a",
+    "entries": 248,
+    "rules_sha256": "437d50268a981711910a3ec4329956124055f34d6e0e44c84244eb96d8b56979",
     "quantumult_x_regex_approximations": 1
   },
   "Crypto": {
