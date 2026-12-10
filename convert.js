@@ -11,6 +11,7 @@ https://github.com/powerfullz/override-rules
 - fakeip: DNS 使用 FakeIP 模式（默认 true，false 为 RedirHost）
 - quic: 允许 QUIC 流量（UDP 443，默认 true）
 - threshold: 国家节点数量小于该值时不显示分组 (默认 0)
+- egress: 固定出口的本地端口，格式为「端口:节点」，多个用逗号分隔，例如 7899:VPS,7898:DIRECT（默认不启用）
 */
 
 const NODE_SUFFIX = "节点";
@@ -69,6 +70,9 @@ function buildFeatureFlags(args) {
     // 单独处理数字参数
     flags.countryThreshold = parseNumber(args.threshold, 0);
 
+    // egress 是字符串参数；只写 `#egress` 不带值时视为未启用
+    flags.egressSpec = typeof args.egress === "string" ? args.egress : "";
+
     return flags;
 }
 
@@ -81,7 +85,8 @@ const {
     keepAliveEnabled,
     fakeIPEnabled,
     quicEnabled,
-    countryThreshold
+    countryThreshold,
+    egressSpec
 } = buildFeatureFlags(rawArgs);
 
 function getCountryGroupNames(countryInfo, minCount) {
@@ -627,6 +632,66 @@ function buildProxyGroups({
     ].filter(Boolean); // 过滤掉 null 值
 }
 
+const BUILTIN_EGRESS_POLICIES = ["DIRECT", "REJECT"];
+
+/**
+ * 解析 egress 参数，例如 "7899:VPS,7898:DIRECT"。
+ * 端口不在 1-65535 之间、缺少节点或端口重复的项会被忽略（同一端口只认第一项）。
+ */
+function parseEgressSpec(spec) {
+    if (typeof spec !== "string") return [];
+
+    const seenPorts = new Set();
+    const entries = [];
+    for (const item of spec.split(",")) {
+        const separator = item.indexOf(":");
+        if (separator < 0) continue;
+
+        const portText = item.slice(0, separator).trim();
+        const target = item.slice(separator + 1).trim();
+        const port = /^\d+$/.test(portText) ? Number(portText) : NaN;
+        if (!(port >= 1 && port <= 65535) || !target || seenPorts.has(port)) continue;
+
+        seenPorts.add(port);
+        entries.push({ port, target });
+    }
+    return entries;
+}
+
+/**
+ * 找到 egress 项对应的出口：DIRECT/REJECT 直接使用；其余先按节点全名匹配，
+ * 再按名称片段匹配（区分大小写）。必须恰好命中一个节点，匹配不到或命中多个时返回 null：
+ * 宁可不生成这个端口，也不让出口悄悄换成别的节点。
+ */
+function resolveEgressTarget(target, proxies) {
+    const builtin = target.toUpperCase();
+    if (BUILTIN_EGRESS_POLICIES.includes(builtin)) return builtin;
+
+    const names = (proxies || []).map(proxy => proxy && proxy.name).filter(Boolean);
+    if (names.includes(target)) return target;
+
+    const matches = names.filter(name => name.includes(target));
+    return matches.length === 1 ? matches[0] : null;
+}
+
+/**
+ * 为 egress 参数生成只监听 127.0.0.1 的 mixed 入站。
+ * 入站指定了 proxy 后不再经过分流规则，流量固定从这个出口出去。
+ */
+function buildEgressListeners(spec, proxies) {
+    return parseEgressSpec(spec).flatMap(({ port, target }) => {
+        const proxy = resolveEgressTarget(target, proxies);
+        if (!proxy) return [];
+        return [{
+            "name": `egress-${port}`,
+            "type": "mixed",
+            "listen": "127.0.0.1",
+            "port": port,
+            "proxy": proxy
+        }];
+    });
+}
+
 function main(config) {
     const resultConfig = { proxies: config.proxies };
     // 解析地区与低倍率信息
@@ -701,6 +766,9 @@ function main(config) {
         "geodata-mode": true,
         "geox-url": geoxURL,
     });
+
+    const listeners = buildEgressListeners(egressSpec, resultConfig.proxies);
+    if (listeners.length) resultConfig.listeners = listeners;
 
     return resultConfig;
 }
