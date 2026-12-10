@@ -187,3 +187,8 @@ IP-CIDR,142.250.82.0/24,no-resolve
 IP-CIDR6,2001:4860:4864:5::/64,no-resolve
 IP-CIDR6,2001:4860:4864:4:8000::/128,no-resolve
 IP-CIDR6,2001:4860:4864:6::/64,no-resolve
+
+# Orca desktop/mobile relay, probes, push, and control plane: use low-latency
+# Special Sites nodes without affecting local AI API requests routed to AI.
+DOMAIN-SUFFIX,onorca.dev
+DOMAIN-SUFFIX,orca.dev

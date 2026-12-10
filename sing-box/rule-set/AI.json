@@ -253,9 +253,7 @@
         "intercomcdn.com",
         "amazonaws.com",
         "byteplusapi.com",
-        "tencentcloudapi.com",
-        "onorca.dev",
-        "orca.dev"
+        "tencentcloudapi.com"
       ],
       "domain_keyword": [
         "datadog",

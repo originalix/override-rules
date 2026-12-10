@@ -3,8 +3,8 @@
     "source": "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat",
     "category": "CATEGORY-AI-!CN",
     "pinned_source": "ruleset/AIPinned.list",
-    "entries": 256,
-    "rules_sha256": "addb72c9bfd5f112e8047102698338efbb243088fb5e2e778c2b2f7f95670ee8",
+    "entries": 254,
+    "rules_sha256": "777365772f77fb658c03cdc9298e37314f38660cd034bedfe89a5a8f8432b907",
     "quantumult_x_regex_approximations": 1
   },
   "Crypto": {
@@ -21,13 +21,13 @@
       "ruleset/Discord.list",
       "ruleset/SpecialSitesExtra.list"
     ],
-    "entries": 157,
-    "rules_sha256": "228f00fa095f13daaa36f0581bd25d9831be827276d0e37ee6f396aebfa28b5d"
+    "entries": 159,
+    "rules_sha256": "35572fb9b9ee0abcd5e0dafc7a4a5bf1b949228e3796d01e89e304bb0955f4d7"
   },
   "AIPinned": {
     "source": "ruleset/AIPinned.list",
-    "entries": 45,
-    "rules_sha256": "e3a487d5c17315f000d3fee7e706ea02d3e141efdea93974c6afa87200b68646"
+    "entries": 43,
+    "rules_sha256": "e1e7f52f10b150067923b7b6f429438a97e5070aa37b334a170999bc3e570627"
   },
   "AdditionalCDNResources": {
     "source": "ruleset/AdditionalCDNResources.list",

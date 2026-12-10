@@ -37,8 +37,16 @@ assert.ok(sharedRule < config.rules.indexOf('GEOSITE,CATEGORY-AI-!CN,AI'));
 
 const shared = fs.readFileSync(path.join(ROOT, 'ruleset', 'SpecialSites.list'), 'utf8').split('\n');
 for (const rule of ['DOMAIN-SUFFIX,github.com', 'DOMAIN-SUFFIX,discord.com', 'DOMAIN-SUFFIX,slack.com',
-  'DOMAIN-SUFFIX,meet.google.com', 'IP-CIDR6,2a0a:a440::/29,no-resolve']) {
+  'DOMAIN-SUFFIX,meet.google.com', 'DOMAIN-SUFFIX,onorca.dev', 'DOMAIN-SUFFIX,orca.dev',
+  'IP-CIDR6,2a0a:a440::/29,no-resolve']) {
   assert.ok(shared.includes(rule), rule);
+}
+const qxSpecial = fs.readFileSync(path.join(ROOT, 'quantumultx', 'SpecialSites.list'), 'utf8').split('\n');
+for (const rule of [
+  'host-suffix,onorca.dev,Special Sites',
+  'host-suffix,orca.dev,Special Sites',
+]) {
+  assert.ok(qxSpecial.includes(rule), rule);
 }
 const pinned = fs.readFileSync(path.join(ROOT, 'ruleset', 'AIPinned.list'), 'utf8').split('\n');
 for (const host of [
@@ -54,15 +62,16 @@ for (const rule of [
   'DOMAIN-KEYWORD,sift',
   'IP-CIDR,160.79.104.0/21,no-resolve',
   'IP-CIDR6,2607:6bc0::/32,no-resolve',
-  'DOMAIN-SUFFIX,onorca.dev',
-  'DOMAIN-SUFFIX,orca.dev',
 ]) {
   assert.ok(pinned.includes(rule), rule);
+}
+for (const rule of ['DOMAIN-SUFFIX,onorca.dev', 'DOMAIN-SUFFIX,orca.dev']) {
+  assert.ok(!pinned.includes(rule), `expected ${rule} not in AIPinned.list`);
 }
 const qxAI = fs.readFileSync(path.join(ROOT, 'quantumultx', 'AI.list'), 'utf8').split('\n');
 for (const rule of [
   'host-suffix,onorca.dev,AI',
   'host-suffix,orca.dev,AI',
 ]) {
-  assert.ok(qxAI.includes(rule), rule);
+  assert.ok(!qxAI.includes(rule), `expected ${rule} not in quantumultx/AI.list`);
 }

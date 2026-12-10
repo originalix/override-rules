@@ -257,5 +257,3 @@ host-suffix,amazonaws.com,AI
 host-suffix,byteplusapi.com,AI
 host-suffix,tencentcloudapi.com,AI
 host,api.cloudflare.com,AI
-host-suffix,onorca.dev,AI
-host-suffix,orca.dev,AI

@@ -46,7 +46,9 @@
         "slack-mcps.com",
         "slack-mcps-host.com",
         "chime.aws",
-        "meet.google.com"
+        "meet.google.com",
+        "onorca.dev",
+        "orca.dev"
       ],
       "domain_keyword": [
         "productionresultssa"
