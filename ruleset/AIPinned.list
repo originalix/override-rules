@@ -50,3 +50,8 @@ DOMAIN-SUFFIX,amazonaws.com
 DOMAIN-SUFFIX,byteplusapi.com
 DOMAIN-SUFFIX,tencentcloudapi.com
 DOMAIN,api.cloudflare.com
+
+# Orca desktop/mobile relay, probes, push, and control plane: keep both ends
+# on the AI group so they avoid GEOIP,CN fallback lookups and share one exit.
+DOMAIN-SUFFIX,onorca.dev
+DOMAIN-SUFFIX,orca.dev

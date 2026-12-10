@@ -7,7 +7,8 @@
         "http-intake.logs.us5.datadoghq.com",
         "browser-intake-us5-datadoghq.com",
         "anthropic.auth0.com",
-        "anthropic-com.ghost.io"
+        "anthropic-com.ghost.io",
+        "api.cloudflare.com"
       ],
       "domain_suffix": [
         "ant.dev",
@@ -39,7 +40,12 @@
         "statsig.com",
         "statsigapi.net",
         "intercom.io",
-        "intercomcdn.com"
+        "intercomcdn.com",
+        "amazonaws.com",
+        "byteplusapi.com",
+        "tencentcloudapi.com",
+        "onorca.dev",
+        "orca.dev"
       ],
       "domain_keyword": [
         "datadog",

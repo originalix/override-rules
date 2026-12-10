@@ -54,6 +54,15 @@ for (const rule of [
   'DOMAIN-KEYWORD,sift',
   'IP-CIDR,160.79.104.0/21,no-resolve',
   'IP-CIDR6,2607:6bc0::/32,no-resolve',
+  'DOMAIN-SUFFIX,onorca.dev',
+  'DOMAIN-SUFFIX,orca.dev',
 ]) {
   assert.ok(pinned.includes(rule), rule);
+}
+const qxAI = fs.readFileSync(path.join(ROOT, 'quantumultx', 'AI.list'), 'utf8').split('\n');
+for (const rule of [
+  'host-suffix,onorca.dev,AI',
+  'host-suffix,orca.dev,AI',
+]) {
+  assert.ok(qxAI.includes(rule), rule);
 }
