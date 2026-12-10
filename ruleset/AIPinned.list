@@ -43,3 +43,10 @@ DOMAIN-SUFFIX,statsig.com
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,intercom.io
 DOMAIN-SUFFIX,intercomcdn.com
+
+# Cloud provider APIs: some credentials only accept calls from a fixed IP,
+# so these share the AI group's exit.
+DOMAIN-SUFFIX,amazonaws.com
+DOMAIN-SUFFIX,byteplusapi.com
+DOMAIN-SUFFIX,tencentcloudapi.com
+DOMAIN,api.cloudflare.com
