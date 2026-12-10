@@ -66,9 +66,8 @@ https://raw.githubusercontent.com/powerfullz/override-rules/refs/heads/main/conv
 *   `fakeip`：DNS 增强模式使用 `fake-ip` 而不是 `redir-host`（默认 true）
 *   `quic`：允许 QUIC 流量（UDP 443，默认 false）
 *   `threshold`：国家节点数量小于该值时不显示分组 (默认 0)
-*   `egress`：生成固定出口的本地端口，格式为 `端口:节点`，多个用逗号分隔，例如 `egress=7899:VPS,7898:DIRECT`（默认不启用，见[关于固定出口端口的说明](#关于固定出口端口的说明)）
 
-说明：开关类参数支持字符串 true/false 或 1/0。
+说明：支持字符串 true/false 或 1/0。
 
 [^fn2]: 无特殊需求不要启用，否则会造成[移动设备异常耗电问题](https://github.com/vernesong/OpenClash/issues/2614)。
 
@@ -119,17 +118,6 @@ proxies:
     password: goodpassword
     dialer-proxy: "前置代理"
 ```
-
-### 关于固定出口端口的说明
-
-有些 API 密钥只允许从固定 IP 调用。传入 `egress` 参数后，每一项会生成一个只监听 `127.0.0.1` 的 mixed 端口（HTTP 和 SOCKS5 都能用）。经过这个端口的流量不看分流规则，固定从指定出口出去，切换「选择代理」也不受影响。
-
-例如 `egress=7899:VPS,7898:DIRECT`：
-
-*   7899 固定走名称里带 `VPS` 的节点，命令行工具可以这样用：`HTTPS_PROXY=http://127.0.0.1:7899`。
-*   7898 固定直连，可以用来确认换个出口后请求会被拒绝。
-
-节点可以写全名，也可以写名称里的一段（区分大小写），但必须只匹配到一个节点。匹配不到或匹配到多个时不生成这个端口，调用会直接连不上，而不是换成别的出口。端口不要和客户端已经占用的端口重复，例如 7890。
 
 ### 关于自动生成的 YAML 格式覆写
 
