@@ -50,3 +50,10 @@ DOMAIN-SUFFIX,amazonaws.com
 DOMAIN-SUFFIX,byteplusapi.com
 DOMAIN-SUFFIX,tencentcloudapi.com
 DOMAIN,api.cloudflare.com
+
+# Object storage endpoints for the same fixed-IP credentials
+# (BytePlus TOS Johor, Tencent COS Singapore). Without these lines the COS
+# host matches GEOSITE,CN and goes DIRECT.
+DOMAIN-SUFFIX,tos-ap-southeast-1.bytepluses.com
+DOMAIN-SUFFIX,tos-s3-ap-southeast-1.bytepluses.com
+DOMAIN-SUFFIX,cos.ap-singapore.myqcloud.com
