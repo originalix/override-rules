@@ -43,7 +43,10 @@
         "intercomcdn.com",
         "amazonaws.com",
         "byteplusapi.com",
-        "tencentcloudapi.com"
+        "tencentcloudapi.com",
+        "tos-ap-southeast-1.bytepluses.com",
+        "tos-s3-ap-southeast-1.bytepluses.com",
+        "cos.ap-singapore.myqcloud.com"
       ],
       "domain_keyword": [
         "datadog",
